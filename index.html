@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forsaken Episode Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.png">
+</head>
+<body>
+  <div class="first-visit-warning" id="first-visit-warning">
+    <div class="first-visit-content">
+      <h2>Welcome to Forsaken Episode Generator!</h2>
+      <p>Before using this generator, we highly recommend playing the official game first to understand the characters and lore better.</p>
+      <div class="game-link-container">
+        <a href="https://www.roblox.com/games/18687417158/NOLI-Forsaken" target="_blank" class="play-game-btn">Play Official Game</a>
+      </div>
+      <p class="recommendation-note">Playing the game will enhance your experience with the episode generator and help you create more accurate storylines.</p>
+      <div class="disclaimer-box">
+        <p><strong>Disclaimer:</strong> This is a fan-made project and is not affiliated with or endorsed by the official Forsaken game. Please do not confuse this with the official Forsaken product.</p>
+      </div>
+      <div class="first-visit-buttons">
+        <button id="continue-to-generator" disabled>Continue to Generator</button>
+        <button id="play-game-first">Play Game First</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="version-indicator" id="version-indicator">V1.54</div>
+  
+  <div class="radio-player" id="radio-player" title="Background Music">
+    📻
+  </div>
+  
+  <div class="radio-playlist" id="radio-playlist">
+    <div class="playlist-item" data-song="toby fox - UNDERTALE Soundtrack - 77 ASGORE (1).mp3">ASGORE - UNDERTALE</div>
+    <div class="playlist-item" data-song="Wii Party Soundtrack - Main Menu Music.mp3">Wii Party - Main Menu</div>
+    <div class="playlist-item" data-song="Mii Editor - Mii Maker (Wii U) Music [ ezmp3.cc ].mp3">Mii Maker Music</div>
+    <div class="playlist-item" data-song="Creative Exercise   Mario Paint Music Extended.mp3">Mario Paint - Creative Exercise</div>
+    <div class="playlist-item" data-song="Shploink Overdose.mp3">Shploink Overdose</div>
+    <div class="playlist-item" data-song="11. John Doe Chase Theme.mp3">John Doe Chase Theme</div>
+    <div class="playlist-item" data-song="READY OR NOT - c00lkidd Chase Theme _ Forsaken OST.mp3">Ready Or Not</div>
+    <div class="playlist-item" data-song="CREATION OF HATRED _ 1x1x1x1 vs Shedletsky Theme (FORSAKEN).mp3">Creation of Hatred</div>
+    <div class="playlist-item" data-song="Super Mario 64 Soundtrack - Dire, Dire Docks.mp3">Super Mario 64 - Dire, Dire Docks</div>
+    <div class="playlist-item" data-song="Roblox - Bee Swarm Simulator - Wax.mp3">Bee Swarm Simulator - Wax</div>
+  </div>
+  
+  <div class="radio-selection-modal" id="radio-selection-modal">
+    <div class="radio-selection-content">
+      <h2>Music Player</h2>
+      <p>How would you like to listen to music?</p>
+      <div class="radio-selection-buttons">
+        <button id="auto-play-btn" class="radio-option-btn">
+          🎵 Auto Play
+          <span class="radio-option-desc">Play all songs automatically in order</span>
+        </button>
+        <button id="manual-select-btn" class="radio-option-btn">
+          📻 Manual Select
+          <span class="radio-option-desc">Choose which songs to play manually</span>
+        </button>
+      </div>
+      <button id="close-radio-selection" class="close-radio-btn">Cancel</button>
+    </div>
+  </div>
+  
+  <div class="song-display" id="song-display">
+    Now Playing: Song Title
+  </div>
+  
+  <div class="announcement-banner" id="announcement-banner-3" style="top: 10px;">
+    <div class="announcement-content">
+      <img src="happy guys.png" alt="Google Feature Showcase" class="announcement-image">
+      <div class="announcement-text">
+        <h3>🎉 We're Featured on Google! 🎉</h3>
+        <p>Amazing news! Our Forsaken Episode Generator has been featured on Google search results! Thank you all for your incredible support and for making this project so successful!</p>
+      </div>
+      <button class="close-announcement" id="close-announcement-3">×</button>
+    </div>
+  </div>
+  
+  <div class="announcement-banner" id="announcement-banner-2" style="top: 10px;">
+    <div class="announcement-content">
+      <div class="announcement-text">
+        <h3>🎉 Celebrating 100+ Updates & 10K+ Views! 🎉</h3>
+        <p>We've reached incredible milestones! Thank you to our amazing community for 100+ updates and over 10,000 views on our Forsaken Episode Generator!</p>
+      </div>
+      <button class="close-announcement" id="close-announcement-2">×</button>
+    </div>
+  </div>
+  
+  <div class="announcement-banner" id="announcement-banner">
+    <div class="announcement-content">
+      <img src="omg guys.png" alt="Project on Hot Page" class="announcement-image">
+      <div class="announcement-text">
+        <h3>We're on the Hot Page!</h3>
+        <p>I'm so excited to announce that our Forsaken Episode Generator has made it to the Hot Page! Thank you for all your support!</p>
+      </div>
+      <button class="close-announcement" id="close-announcement">×</button>
+    </div>
+  </div>
+  
+  <div class="changelog-modal" id="changelog-modal">
+    <div class="changelog-content">
+      <h2>Forsaken Episode Generator - Changelog</h2>
+      <div class="changelog-entry">
+        <h3>V1.54 (Current)</h3>
+        <ul>
+          <li>Added new Slasher skins: H20Delirious (guy in blue jacket with mask similar to slasher's), Slasher Afton (slasher wearing security guard outfit with axe instead of machete, white glowing right eye)</li>
+          <li>Added new 1x1x1x1 skin: Timeless (1x1x1x1 from 2009 with infamous smiley face from April Fool's 2012 hacking)</li>
+          <li>Moved Gubby to background characters</li>
+          <li>Added c00lkidd skin: Cupcakes (c00lkidd becomes cannibal throwing birthday party with flesh cake)</li>
+          <li>In forsakened mode, Azure becomes monster with black skin and 4 black tentacles after being stabbed by Two Time for getting "second life"</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.53</h3>
+        <ul>
+          <li>Added "Veeronica" as a new main character - An energetic female skateboarder with pink skin and a TV head whose screen shows her face with a pink background. She wears a classic Roblox cap, red hoodie, fingerless gloves, black pants, and kneepads. She has a cable tail and an energetic personality.</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.52</h3>
+        <ul>
+          <li>Added Music Radio feature with background music player</li>
+          <li>Added selection screen for automatic or manual music playback</li>
+          <li>Included playlist with UNDERTALE, Wii Party, Mii Maker, Mario Paint, and Shploink Overdose soundtracks</li>
+          <li>Added now playing display that shows current song name</li>
+          <li>Added proper music selection screen for manual mode</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.51</h3>
+        <ul>
+          <li>Added responsive design that automatically adjusts to different screen sizes and devices</li>
+          <li>Improved mobile, tablet, and desktop viewing experience</li>
+          <li>Enhanced touch interface support for mobile devices</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.50</h3>
+        <ul>
+          <li>Added character images support for Shedletsky, Elliot, Noob, 007n7, C00lkidd, Builderman, Dusekkar, Gubby, Jason Voorhees, Mafioso, Two Time, Guest 1337, Chance, John Doe, Pr3typriincess, TAPH, Bluudud, King, Job Application, 1X1X1X1, SalmanPetir1, Noli, Guest 666, and Jeff The Killer</li>
+          <li>Added "yksteldehS" skin for Shedletsky (evil version who eats cake instead of fried chicken)</li>
+          <li>Added "Rework" skin for Mafioso (featuring a more detailed tuxedo)</li>
+          <li>Added "Use Official Wiki" option for more lore-accurate character behaviors</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.46</h3>
+        <ul>
+          <li>Added "Rochas313" as a new main character (Portuguese guy with poor English)</li>
+          <li>Added "Cappy0" as a new main character (Energetic dude with Epic Face expressions)</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.45</h3>
+        <ul>
+          <li>Added "Kevin" skin for Jason Voorhees</li>
+          <li>Added "luisgamercool 23" skin for Guest 1337</li>
+          <li>Added "Dumsekkah" skin for Dusekkar</li>
+          <li>Added 118o8 as Bluudud's mom</li>
+          <li>Changed Bluudud's relationship from C00lkidd's brother to 118o8's child</li>
+          <li>Fixed character relationships in Forsakened mode</li>
+          <li>Added "Job Application" as a new fanmade character</li>
+          <li>Added "Eggletsky" skin for Shedletsky</li>
+          <li>Added "Depressed" skin for Jane Doe in Forsakened mode</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.44</h3>
+        <ul>
+          <li>Added character skins system (alternate appearances)</li>
+          <li>Added "Annihilation John Doe" skin</li>
+          <li>Added "Friend Elliot" skin</li>
+          <li>Added "Milestone 1" skin for C00lkidd</li>
+          <li>Added "Betrayal" skin for 1X1X1X1</li>
+          <li>Updated Two Time to be non-binary</li>
+          <li>Made Azure Two Time's romantic partner</li>
+          <li>Updated character relationships</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.43</h3>
+        <ul>
+          <li>Added Character Creator feature</li>
+          <li>Added Community Tab for sharing episodes</li>
+          <li>Added ability to save and share your episodes</li>
+          <li>Added persistent database for custom characters</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.42</h3>
+        <ul>
+          <li>Added "226w6" as Pr3typriincess's non-binary parent</li>
+          <li>Updated character relationships</li>
+          <li>Improved episode generation to only include selected characters</li>
+          <li>Added Character Wiki feature</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.41</h3>
+        <ul>
+          <li>Added "The Spectre" as a new Forsakened character</li>
+          <li>Rebalanced character power rankings</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.4</h3>
+        <ul>
+          <li>Added "Fanmade" character category</li>
+          <li>Moved SalmanPetir1 to Fanmade category</li>
+          <li>Improved character organization system</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.3</h3>
+        <ul>
+          <li>Added new background characters: Doombringer, King, and Zombie King</li>
+          <li>Enhanced character selection system</li>
+          <li>Improved script generation</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.2</h3>
+        <ul>
+          <li>Introduced Forsakened Mode</li>
+          <li>Added character transformations</li>
+          <li>Added warning system for sensitive content</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.1</h3>
+        <ul>
+          <li>Added Gubby as Mafioso's pet</li>
+          <li>Introduced background characters</li>
+          <li>Enhanced episode generation options</li>
+        </ul>
+      </div>
+      <div class="changelog-entry">
+        <h3>V1.0</h3>
+        <ul>
+          <li>Initial release with main characters only</li>
+          <li>Basic episode generation functionality</li>
+        </ul>
+      </div>
+      <button id="close-changelog">Close</button>
+    </div>
+  </div>
+  
+  <div class="forsakened-warning" id="forsakened-warning">
+    <div class="warning-content">
+      <div class="caution-tape"></div>
+      <h2>Warning: Forsakened Mode</h2>
+      <p>You are about to enable Forsakened Mode which contains disturbing content including:</p>
+      <ul>
+        <li>Corrupted characters with disturbing traits</li>
+        <li>References to violence and death</li>
+        <li>Dark and twisted storylines</li>
+        <li>Frightened survivors in a corrupted world</li>
+      </ul>
+      <p>This mode transforms the normally light-hearted characters into darker versions of themselves.</p>
+      <div class="warning-buttons">
+        <button id="warning-proceed">Proceed Anyway</button>
+        <button id="warning-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="character-wiki-modal" id="character-wiki-modal">
+    <div class="wiki-content">
+      <h2>Character Wiki</h2>
+      <div class="wiki-search">
+        <input type="text" id="wiki-search-input" placeholder="Search characters...">
+      </div>
+      <div class="wiki-categories">
+        <button class="wiki-category-btn active" data-category="all">All Characters</button>
+        <button class="wiki-category-btn" data-category="main">Main Characters</button>
+        <button class="wiki-category-btn" data-category="background">Background Characters</button>
+        <button class="wiki-category-btn" data-category="fanmade">Fanmade Characters</button>
+      </div>
+      <div class="wiki-characters" id="wiki-characters-container"></div>
+      <button id="close-wiki">Close</button>
+    </div>
+  </div>
+  
+  <div class="character-skins-modal" id="character-skins-modal">
+    <div class="skins-content">
+      <h2>Character Skins</h2>
+      <div class="character-info" id="skin-character-info">
+        <div class="skin-character-name">Character Name</div>
+        <div class="skin-character-description">Character description will appear here.</div>
+      </div>
+      <div class="skins-grid" id="skins-grid">
+        <!-- Skins will be loaded here -->
+      </div>
+      <button id="close-skins">Close</button>
+    </div>
+  </div>
+  
+  <div class="character-creator-modal" id="character-creator-modal">
+    <div class="creator-content">
+      <h2>Character Creator</h2>
+      <div class="creator-form">
+        <div class="form-group">
+          <label for="character-name">Character Name:</label>
+          <input type="text" id="character-name" placeholder="Enter character name">
+        </div>
+        <div class="form-group">
+          <label for="character-description">Description:</label>
+          <textarea id="character-description" placeholder="Describe your character (appearance, personality, etc.)"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="character-category">Category:</label>
+          <select id="character-category">
+            <option value="main">Main Character</option>
+            <option value="background">Background Character</option>
+            <option value="fanmade">Fanmade Character</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Character Image (optional):</label>
+          <input type="file" id="character-image" accept="image/*">
+          <div class="image-preview" id="image-preview" style="display: none;">
+            <img id="preview-img" src="" alt="Preview" style="max-width: 100px; max-height: 100px; border-radius: 8px; margin-top: 10px;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Forsakened Transformation:</label>
+          <div class="forsakened-toggle-container">
+            <label for="has-forsakened-form" class="switch-label">
+              <input type="checkbox" id="has-forsakened-form">
+              <span class="forsakened-switch-text">Include Forsakened Form</span>
+            </label>
+          </div>
+        </div>
+        <div class="forsakened-form" id="forsakened-form" style="display: none;">
+          <div class="form-group">
+            <label for="forsakened-name">Forsakened Name:</label>
+            <input type="text" id="forsakened-name" placeholder="Name in Forsakened mode">
+          </div>
+          <div class="form-group">
+            <label for="forsakened-description">Forsakened Description:</label>
+            <textarea id="forsakened-description" placeholder="Describe your character's corrupted form"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="creator-buttons">
+        <button id="save-character">Save Character</button>
+        <button id="close-creator">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="community-tab-modal" id="community-tab-modal">
+    <div class="community-content">
+      <h2>Community Episodes</h2>
+      <div class="community-controls">
+        <div class="community-search">
+          <input type="text" id="community-search-input" placeholder="Search episodes...">
+        </div>
+        <div class="community-filters">
+          <button class="community-filter-btn active" data-filter="recent">Most Recent</button>
+          <button class="community-filter-btn" data-filter="popular">Most Popular</button>
+        </div>
+      </div>
+      <div class="community-episodes" id="community-episodes-container">
+        <!-- Episodes will be loaded here -->
+        <div class="loading-spinner" id="community-loading">
+          <div class="spinner"></div>
+          <p>Loading community episodes...</p>
+        </div>
+      </div>
+      <button id="close-community">Close</button>
+    </div>
+  </div>
+
+  <div class="share-episode-modal" id="share-episode-modal">
+    <div class="share-content">
+      <h2>Share Your Episode</h2>
+      <div class="share-form">
+        <div class="form-group">
+          <label for="episode-title">Episode Title:</label>
+          <input type="text" id="episode-title" placeholder="Enter a title for your episode">
+        </div>
+        <div class="form-group">
+          <label for="episode-tags">Tags (separated by commas):</label>
+          <input type="text" id="episode-tags" placeholder="funny, adventure, horror">
+        </div>
+      </div>
+      <div class="share-buttons">
+        <button id="confirm-share">Share Episode</button>
+        <button id="cancel-share">Cancel</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="rules-modal" id="rules-modal">
+    <div class="rules-content">
+      <h2>Forsaken Episode Generator - Rules</h2>
+      <div class="rules-list">
+        <div class="rule-item">
+          <h3>1. Content Guidelines</h3>
+          <p>Profanity is allowed in your episodes and character descriptions.</p>
+        </div>
+        <div class="rule-item">
+          <h3>2. Technical Rules</h3>
+          <p>Attempting to hack or exploit the page will result in a permanent ban. Making a page modified with no consent will lead to ban, this is known as exploiting.</p>
+        </div>
+        <div class="rule-item">
+          <h3>3. Community Guidelines</h3>
+          <p>Please be respectful to other creators and their content.</p>
+        </div>
+        <div class="rule-item">
+          <h3>4. Suggestion Guidelines</h3>
+          <p>Do not suggest features to @Mr_Chair on websim without proper knowledge of what is being requested or discussed.</p>
+        </div>
+      </div>
+      <button id="close-rules">Close</button>
+    </div>
+  </div>
+  
+  <div class="container">
+    <header>
+      <img src="foreskin.png" alt="Forsaken Episode Generator" class="logo">
+      <p class="subtitle">Generate wild and absurd episode scripts with your favorite Roblox characters!</p>
+      <button id="rules-btn" class="rules-button">Rules</button>
+    </header>
+
+    <div class="main-content">
+      <div class="page-tabs">
+        <button class="tab-button active" data-tab="generator">Episode Generator</button>
+        <button class="tab-button" data-tab="community">Community</button>
+        <button class="tab-button" data-tab="characters">Character Creator</button>
+        <button class="tab-button" data-tab="community-chars">Community Characters</button>
+        <button class="tab-button" data-tab="memorial">Memorial</button>
+        <button class="tab-button" data-tab="visit-wiki">Visit Wiki</button>
+      </div>
+      
+      <div class="tab-content active" id="generator-tab">
+        <div class="prompt-section">
+          <h2>Episode Prompt</h2>
+          <textarea id="prompt-input" placeholder="Example: The characters go on a beach vacation but discover the sand is actually made of tiny marshmallows..."></textarea>
+          <p class="ai-powered">Powered by AI for unlimited creative storylines!</p>
+        </div>
+
+        <div class="characters-section">
+          <h2>Select Characters</h2>
+          <div class="character-controls">
+            <button id="add-all-btn">Add All Characters</button>
+            <button id="clear-all-btn">Clear All</button>
+            <button id="open-wiki-btn" class="wiki-btn">Character Wiki</button>
+            <button id="create-character-btn" class="create-btn">Create Character</button>
+            <div class="character-filter">
+              <button id="main-chars-btn" class="filter-btn active">Main Characters</button>
+              <button id="bg-chars-btn" class="filter-btn">Background Characters</button>
+              <button id="fanmade-chars-btn" class="filter-btn fanmade">Fanmade Characters</button>
+              <button id="custom-chars-btn" class="filter-btn custom">Custom Characters</button>
+            </div>
+          </div>
+          <div class="character-grid" id="character-selection">
+            <!-- Characters will be inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <div class="options-section">
+          <h2>Script Options</h2>
+          <div class="script-length">
+            <label for="script-length">Script Length:</label>
+            <input type="range" id="script-length" min="1" max="7" value="3">
+            <div class="length-labels">
+              <span>Shortest</span>
+              <span>Longest (100K+ words)</span>
+            </div>
+          </div>
+          
+          <div class="forsakened-mode">
+            <label for="forsakened-toggle" class="forsakened-label">
+              <input type="checkbox" id="forsakened-toggle">
+              <span class="forsakened-text">Enable Forsakened Mode</span>
+              <div class="forsakened-tooltip">
+                <i class="tooltip-icon">?</i>
+                <div class="tooltip-text">
+                  Transforms the story into a darker, corrupted version with altered characters and themes.
+                </div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="what-mode">
+            <label for="what-toggle" class="what-label">
+              <input type="checkbox" id="what-toggle">
+              <span class="what-text">Enable "What" Mode</span>
+              <div class="what-tooltip">
+                <i class="tooltip-icon">?</i>
+                <div class="tooltip-text">
+                  Makes random characters get flung around during the episode at completely random times.
+                </div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="wiki-mode">
+            <label for="wiki-toggle" class="wiki-label">
+              <input type="checkbox" id="wiki-toggle">
+              <span class="wiki-text">Use Official Wiki</span>
+              <div class="wiki-tooltip">
+                <i class="tooltip-icon">?</i>
+                <div class="tooltip-text">
+                  Instructs the AI to search for more information in the official Forsaken wiki to generate more lore-accurate characters and storylines.
+                </div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="genderswap-mode">
+            <label for="genderswap-toggle" class="genderswap-label">
+              <input type="checkbox" id="genderswap-toggle">
+              <span class="genderswap-text">Enable Feminine Mode</span>
+              <div class="genderswap-tooltip">
+                <i class="tooltip-icon">?</i>
+                <div class="tooltip-text">
+                  Transforms all male characters into female versions for enhanced storytelling variety.
+                </div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="fourthwall-mode">
+            <label for="fourthwall-toggle" class="fourthwall-label">
+              <input type="checkbox" id="fourthwall-toggle">
+              <span class="fourthwall-text">Enable 4th Wall Breaks</span>
+              <div class="fourthwall-tooltip">
+                <i class="tooltip-icon">?</i>
+                <div class="tooltip-text">
+                  Characters occasionally break the 4th wall and acknowledge they're in a story or game.
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="generate-section">
+          <button id="generate-btn">Generate Episode</button>
+        </div>
+
+        <div class="output-section" id="output-container">
+          <h2>Your Episode Script</h2>
+          <div class="loading-spinner" id="loading-spinner">
+            <div class="spinner"></div>
+            <p>Generating your episode...</p>
+          </div>
+          <div id="script-output" class="script-output"></div>
+          <div class="episode-actions">
+            <button id="share-episode-btn" class="share-btn">Share Episode</button>
+            <button id="continue-episode-btn" class="continue-btn">Continue Episode</button>
+            <button id="copy-episode-btn" class="copy-btn">Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="community-tab">
+        <div class="community-tabs-wrapper">
+          <div class="community-tabs">
+            <button class="community-tab-btn active" data-tab="episodes">Episodes</button>
+            <button class="community-tab-btn" data-tab="shop">Nos's Shop</button>
+          </div>
+          
+          <div class="community-tab-content active" id="episodes-content">
+            <div class="community-section">
+              <h2>Community Episodes</h2>
+              <div class="community-filter-controls">
+                <input type="text" id="community-filter-input" placeholder="Search episodes...">
+                <div class="filter-buttons">
+                  <button class="community-sort-btn active" data-sort="recent">Most Recent</button>
+                  <button class="community-sort-btn" data-sort="popular">Most Popular</button>
+                </div>
+              </div>
+              <div class="community-episodes-grid" id="community-episodes-grid">
+                <!-- Community episodes will be loaded here -->
+                <div class="loading-spinner" id="community-grid-loading">
+                  <div class="spinner"></div>
+                  <p>Loading community episodes...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="community-tab-content" id="shop-content">
+            <div class="shop-section">
+              <h2>Nos's Shop</h2>
+              <div class="shop-header">
+                <div class="event-info">
+                  <h3>🎄 The C00lest Christmas and N3w Y34r Event 🎄</h3>
+                  <p class="event-description">Get exclusive Christmas skins for your favorite characters!</p>
+                  <p class="event-timer" id="event-timer">Event ends in: Loading...</p>
+                </div>
+                <div class="player-credits">
+                  <span class="credits-label">Your Credits:</span>
+                  <span class="credits-amount" id="player-credits">Loading...</span>
+                </div>
+              </div>
+              <div class="shop-items" id="shop-items">
+                <div class="loading-spinner">
+                  <div class="spinner"></div>
+                  <p>Loading shop items...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="characters-tab">
+        <div class="custom-characters-section">
+          <h2>Custom Characters</h2>
+          <p>Create your own characters for the Forsaken universe!</p>
+          <button id="create-new-character-btn" class="create-btn">Create New Character</button>
+          <div class="custom-characters-grid" id="custom-characters-grid">
+            <!-- Custom characters will be loaded here -->
+            <div class="loading-spinner" id="custom-characters-loading">
+              <div class="spinner"></div>
+              <p>Loading custom characters...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="community-chars-tab">
+        <div class="community-characters-section">
+          <h2>Community Characters</h2>
+          <p>Add community-created characters to your episodes!</p>
+          <div class="community-characters-search">
+            <input type="text" id="community-characters-search-input" placeholder="Search characters (e.g., 'e' shows characters starting with E)...">
+          </div>
+          <div class="community-characters-grid" id="community-characters-grid">
+            <!-- Community characters will be loaded here -->
+            <div class="loading-spinner" id="community-characters-loading">
+              <div class="spinner"></div>
+              <p>Loading community characters...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="visit-wiki-tab">
+        <div class="wiki-visit-section">
+          <h2>Visit Official Wiki</h2>
+          <p>Click the button below to visit the official Forsaken wiki on Fandom for more information about characters, lore, and storylines.</p>
+          <div class="wiki-visit-container">
+            <button id="visit-wiki-btn" class="wiki-visit-btn">Visit Official Forsaken Wiki</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="memorial-tab">
+        <div class="memorial-section">
+          <h2>In Memory of Jason Voorhees</h2>
+          <div class="memorial-content">
+            <div class="memorial-image-container">
+              <img src="jasont.png" alt="Jason Voorhees Memorial" class="memorial-image">
+            </div>
+            <div class="memorial-text">
+              <h3>Jason Voorhees (1980 - 2024)</h3>
+              <p class="memorial-dates">A beloved character who brought terror and excitement to countless horror fans</p>
+              
+              <div class="memorial-story">
+                <h4>His Legacy</h4>
+                <p>Jason Voorhees was an iconic horror character who first appeared in the Friday the 13th franchise. Known for his distinctive hockey mask and machete, Jason became a symbol of slasher horror films and left an indelible mark on popular culture.</p>
+                
+                <h4>Why We Remember Him</h4>
+                <p>Jason represented the classic horror villain - silent, relentless, and mysterious. His presence in our Forsaken Episode Generator brought a unique horror element that many users enjoyed incorporating into their stories.</p>
+                
+                <h4>The Change</h4>
+                <p>Due to copyright concerns, Jason has been transformed into "Slasher" - a character inspired by his legacy but legally distinct. While the name has changed, the spirit of what made Jason special lives on in this new form.</p>
+                
+                <h4>Final Words</h4>
+                <p>Though Jason Voorhees can no longer appear by name in our generator, his influence on horror storytelling will never be forgotten. Every time someone selects Slasher for their episode, they carry forward a piece of Jason's terrifying legacy.</p>
+              </div>
+              
+              <div class="memorial-quote">
+                <blockquote>
+                  "Some legends never truly die - they simply take new forms."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+          
+          <div class="memorial-tribute">
+            <h4>Leave Your Tribute</h4>
+            <p>Jason may be gone in name, but his memory lives on in every horror story told. Rest in peace, Crystal Lake's most famous resident.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Created with 🧠 and ❤️ | &copy; Forsaken Dev Team | AI-Powered Storylines</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+  <script src="characters.js"></script>
+  <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

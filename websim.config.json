@@ -1,0 +1,141 @@
+{
+  "database": {
+    "schema": {
+      "custom_character": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for the custom character"
+        },
+        "name": {
+          "type": "text",
+          "description": "The name of the custom character"
+        },
+        "description": {
+          "type": "text",
+          "description": "The description of the custom character"
+        },
+        "category": {
+          "type": "text",
+          "description": "The category of the character (main, background, fanmade)"
+        },
+        "hasForsakenedForm": {
+          "type": "boolean",
+          "description": "Whether the character has a forsakened form"
+        },
+        "forsakenedName": {
+          "type": "text",
+          "description": "The name of the character in forsakened mode"
+        },
+        "forsakenedDescription": {
+          "type": "text",
+          "description": "The description of the character in forsakened mode"
+        },
+        "imageUrl": {
+          "type": "text",
+          "description": "The URL of the uploaded character image"
+        }
+      },
+      "episode": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for the episode"
+        },
+        "title": {
+          "type": "text",
+          "description": "The title of the episode"
+        },
+        "prompt": {
+          "type": "text",
+          "description": "The prompt used to generate the episode"
+        },
+        "content": {
+          "type": "text",
+          "description": "The content of the episode"
+        },
+        "tags": {
+          "type": "jsonb",
+          "description": "Tags associated with the episode"
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Number of likes the episode has received"
+        },
+        "views": {
+          "type": "integer",
+          "description": "Number of views the episode has received"
+        },
+        "isForsakened": {
+          "type": "boolean",
+          "description": "Whether the episode was generated in forsakened mode"
+        }
+      },
+      "event": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for the event"
+        },
+        "name": {
+          "type": "text",
+          "description": "The name of the event"
+        },
+        "startDate": {
+          "type": "timestamptz",
+          "description": "When the event starts"
+        },
+        "endDate": {
+          "type": "timestamptz",
+          "description": "When the event ends"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the event is currently active"
+        },
+        "credits": {
+          "type": "integer",
+          "description": "Player's event credits"
+        }
+      },
+      "event_skin": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for the event skin"
+        },
+        "characterId": {
+          "type": "integer",
+          "description": "The character this skin belongs to"
+        },
+        "name": {
+          "type": "text",
+          "description": "The name of the skin"
+        },
+        "description": {
+          "type": "text",
+          "description": "The description of the skin"
+        },
+        "price": {
+          "type": "integer",
+          "description": "The credit cost of the skin"
+        },
+        "isLimited": {
+          "type": "boolean",
+          "description": "Whether this is a limited-time skin"
+        }
+      },
+      "player_skin": {
+        "id": {
+          "type": "text",
+          "description": "user_id + skin_id for uniqueness"
+        },
+        "skinId": {
+          "type": "uuid",
+          "description": "The event skin ID"
+        },
+        "isPurchased": {
+          "type": "boolean",
+          "description": "Whether the player owns this skin"
+        }
+      }
+    }
+  }
+}
+
